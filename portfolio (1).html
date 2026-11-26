@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ashna – Software Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#eef1f7; --surface:#ffffff; --ink:#15213f; --muted:#5b6785; --line:#d5dbe9;
+  --accent:#2b4eff; --accent-ink:#ffffff; --sun:#ffc857;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1530; --surface:#182046; --ink:#eef1ff; --muted:#a2acd0; --line:#2a3566;
+    --accent:#7d93ff; --accent-ink:#0f1530; --sun:#ffc857; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1530; --surface:#182046; --ink:#eef1ff; --muted:#a2acd0; --line:#2a3566;
+  --accent:#7d93ff; --accent-ink:#0f1530; --sun:#ffc857; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+nav{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.2rem;text-decoration:none}
+.links{display:flex;gap:6px;align-items:center}
+.links a{padding:6px 12px;border-radius:99px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted)}
+.links a:hover,.links a.on{background:var(--surface);color:var(--ink)}
+#theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.05rem}
+@media(max-width:640px){.links a:not(.keep){display:none}}
+
+/* hero */
+.hero{position:relative;padding:96px 0 72px;overflow:hidden}
+.spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),color-mix(in srgb,var(--sun) 38%,transparent),transparent 70%)}
+.hero p.hi{margin:0 0 8px;color:var(--muted);font-weight:500}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(3.2rem,12vw,8rem);line-height:.95;margin:0 0 24px;letter-spacing:-.03em}
+h1 span{display:inline-block;transition:transform .25s cubic-bezier(.3,1.6,.5,1),color .2s;cursor:default}
+h1 span:hover{transform:translateY(-14px) rotate(-6deg);color:var(--accent)}
+.role{font-family:var(--display);font-size:clamp(1.3rem,3vw,2rem);font-weight:500;margin:0 0 20px;min-height:1.3em}
+.role b{color:var(--accent);font-weight:700}
+.caret{display:inline-block;width:3px;height:1em;background:var(--accent);vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:56ch;color:var(--muted);margin:0 0 32px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+/* sections */
+section{padding:72px 0}
+h2{font-family:var(--display);font-size:clamp(1.8rem,4vw,2.6rem);margin:0 0 28px;letter-spacing:-.02em}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about p{margin:0 0 16px;max-width:62ch}
+dl{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px 22px}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+dl div:last-child{border:0}
+dt{color:var(--muted)} dd{margin:0;font-weight:600;text-align:right;overflow-wrap:anywhere}
+
+/* skills + projects */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{font:inherit;font-weight:500;padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:all .15s}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:10px;transition:opacity .25s,transform .25s,border-color .2s}
+.card:hover{border-color:var(--accent)}
+.card.hide{display:none}
+.card h3{font-family:var(--display);margin:0;font-size:1.3rem}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:.82rem;padding:3px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent);font-weight:600}
+.card a.go{font-weight:600;color:var(--accent);text-decoration:none}
+.card a.go:hover{text-decoration:underline}
+.empty{display:none;color:var(--muted)}
+
+/* timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 26px;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 34px 18px}
+.tl li::before{content:"";position:absolute;left:-36px;top:7px;width:15px;height:15px;border-radius:50%;background:var(--sun);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--ink)}
+.tl h3{margin:0;font-family:var(--display);font-size:1.25rem}
+.tl small{color:var(--muted);font-weight:500}
+.tl p{margin:6px 0 0;max-width:60ch;color:var(--muted)}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg);border-radius:28px;padding:56px 32px;text-align:center}
+.contact h2{margin-bottom:12px}
+.contact p{margin:0 auto 28px;max-width:46ch;opacity:.8}
+.contact .btn{background:var(--sun);border-color:var(--sun);color:#15213f}
+.social{display:flex;justify-content:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.social a{opacity:.85;font-weight:500}
+footer{padding:40px 0;color:var(--muted);text-align:center;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#top">Ashna</a>
+      <div class="links">
+        <a href="#about">About</a><a href="#work">Work</a><a href="#journey">Journey</a>
+        <a class="keep" href="#contact">Contact</a>
+        <button id="theme" aria-label="Switch light or dark theme">◐</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero" id="hero">
+  <div class="spot" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="hi">Hello, I’m</p>
+    <h1 id="name" aria-label="Ashna">Ashna</h1>
+    <p class="role" aria-live="off"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+    <p class="lead">I design and build fast, reliable software that people enjoy using. Move your cursor, hover the letters of my name, and explore my work below.</p>
+    <div class="btns">
+      <a class="btn main" href="#work">See my work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap">
+  <h2>About me</h2>
+  <div class="about">
+    <div>
+      <p>I’m a software engineer and web developer who cares about clean code, thoughtful interfaces and shipping things that work. I’ve built HemoFlow, a blood donation app, and a doctor appointment platform, both aimed at making healthcare easier to reach.</p>
+      <p>Outside of work I enjoy learning new tools, contributing to side projects and sharing what I learn with others.</p>
+    </div>
+    <dl>
+      <div><dt>Name</dt><dd>Ashna</dd></div>
+      <div><dt>Role</dt><dd>Software Engineer and Web Developer</dd></div>
+      <div><dt>Education</dt><dd>MCA, Christ University</dd></div>
+      <div><dt>Email</dt><dd>ashna123@gmail.com</dd></div>
+      <div><dt>Phone</dt><dd>4363858956</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <h2>Skills and projects</h2>
+  <p style="color:var(--muted);margin:-12px 0 20px">Pick a skill to filter the projects.</p>
+  <div class="chips" id="chips" role="group" aria-label="Filter projects by skill"></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty">No projects use all of those skills yet. Clear a filter to see more.</p>
+</div></section>
+
+<section id="journey"><div class="wrap">
+  <h2>Journey</h2>
+  <ul class="tl">
+    <li><small>Work experience</small><h3>Junior Software Engineer, Quest Innovative Solutions</h3><p>Worked as a junior software engineer, building and maintaining software.</p></li>
+    <li><small>2020 – 2025</small><h3>MCA, Christ University, Bengaluru</h3><p>Completed my Master of Computer Applications (MCA).</p></li>
+  </ul>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact">
+    <h2>Let’s build something together</h2>
+    <p>I’m open to new roles, freelance projects and interesting conversations.</p>
+    <a class="btn" id="mail" href="mailto:ashna123@gmail.com">Email me</a>
+    <div class="social">
+      <a href="https://github.com/" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/" rel="noopener">LinkedIn</a>
+      <a href="https://x.com/" rel="noopener">X</a>
+    </div>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap">© <span id="yr"></span> Ashna. Built with HTML, CSS and JavaScript.</div></footer>
+
+<script>
+(function(){
+  // ---- Edit your content here ----
+  var projects=[
+    {t:"HemoFlow",d:"A blood donation app that connects donors with people who need blood.",s:["Healthcare","App"],l:""},
+    {t:"Doctor Appointment Platform",d:"A website where patients can find doctors and book appointments online.",s:["Healthcare","Website"],l:""}
+  ];
+  var roles=["Software Engineer","Web Developer","Problem Solver"];
+
+  var $=function(i){return document.getElementById(i)};
+  var root=document.documentElement;
+
+  // Split name into hoverable letters
+  var nm=$("name"),txt=nm.textContent;nm.textContent="";
+  txt.split("").forEach(function(c){var s=document.createElement("span");s.setAttribute("aria-hidden","true");s.textContent=c===" "?"\u00A0":c;nm.appendChild(s)});
+
+  // Typing effect
+  var ri=0,ci=0,del=false,out=$("typed");
+  function type(){
+    var w=roles[ri];
+    out.textContent=w.slice(0,ci);
+    if(!del&&ci===w.length){del=true;return setTimeout(type,1600)}
+    if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
+    ci+=del?-1:1;
+    setTimeout(type,del?35:75);
+  }
+  type();
+
+  // Cursor spotlight
+  var hero=$("hero");
+  hero.addEventListener("pointermove",function(e){
+    var r=hero.getBoundingClientRect();
+    hero.style.setProperty("--mx",(e.clientX-r.left)+"px");
+    hero.style.setProperty("--my",(e.clientY-r.top)+"px");
+  });
+
+  // Skills + project filter
+  var skills=[];projects.forEach(function(p){p.s.forEach(function(s){if(skills.indexOf(s)<0)skills.push(s)})});
+  skills.sort();
+  var active=[],chips=$("chips"),grid=$("grid");
+  skills.forEach(function(s){
+    var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=s;b.setAttribute("aria-pressed","false");
+    b.addEventListener("click",function(){
+      var i=active.indexOf(s);
+      if(i<0)active.push(s);else active.splice(i,1);
+      b.setAttribute("aria-pressed",String(i<0));
+      apply();
+    });
+    chips.appendChild(b);
+  });
+  projects.forEach(function(p){
+    var c=document.createElement("article");c.className="card";
+    c.innerHTML="<h3></h3><p></p><div class='tags'></div><a class='go' href=''>View project</a>";
+    c.querySelector("h3").textContent=p.t;
+    c.querySelector("p").textContent=p.d;
+    if(p.l){c.querySelector("a").href=p.l}else{c.querySelector("a").remove()}
+    p.s.forEach(function(s){var t=document.createElement("span");t.textContent=s;c.querySelector(".tags").appendChild(t)});
+    c._skills=p.s;grid.appendChild(c);
+  });
+  function apply(){
+    var shown=0;
+    Array.prototype.forEach.call(grid.children,function(c){
+      var ok=active.every(function(a){return c._skills.indexOf(a)>-1});
+      c.classList.toggle("hide",!ok);if(ok)shown++;
+    });
+    $("empty").style.display=shown?"none":"block";
+  }
+
+  // Active nav link on scroll
+  var navLinks=document.querySelectorAll(".links a");
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){navLinks.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})}});
+  },{rootMargin:"-40% 0px -55% 0px"});
+  document.querySelectorAll("section").forEach(function(s){io.observe(s)});
+
+  // Theme toggle (remembered per viewer)
+  try{var saved=localStorage.getItem("theme");if(saved)root.setAttribute("data-theme",saved)}catch(e){}
+  $("theme").addEventListener("click",function(){
+    var dark=root.getAttribute("data-theme")?root.getAttribute("data-theme")==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+    var next=dark?"light":"dark";
+    root.setAttribute("data-theme",next);
+    try{localStorage.setItem("theme",next)}catch(e){}
+  });
+
+  $("yr").textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
